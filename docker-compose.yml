@@ -15,3 +15,11 @@ services:
     restart: unless-stopped
     ports:
       - "3000:3000"
+  blackbox:
+    image: prom/blackbox-exporter
+    container_name: blackbox-exporter
+    restart: unless-stopped
+    volumes:
+      - ./blackbox/blackbox.yml:/etc/blackbox_exporter/config.yml
+    ports:
+      - "9115:9115"
