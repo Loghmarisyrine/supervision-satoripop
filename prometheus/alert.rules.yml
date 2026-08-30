@@ -27,3 +27,29 @@ groups:
         annotations:
           summary: "CPU élevé sur {{ $labels.instance }}"
           description: "Utilisation CPU > 80% depuis plus de 2 minutes sur {{ $labels.instance }}."
+      - alert: MemoryUsageEleve
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mémoire élevée sur {{ $labels.instance }}"
+          description: "Utilisation mémoire > 85% depuis plus de 2 minutes sur {{ $labels.instance }}."
+
+      - alert: DiskUsageEleve
+        expr: (1 - (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"})) * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Espace disque faible sur {{ $labels.instance }}"
+          description: "Utilisation disque > 85% sur {{ $labels.mountpoint }} ({{ $labels.instance }})."
+
+      - alert: HTTP5xxErrorRate
+        expr: probe_http_status_code >= 500
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Erreur HTTP 5xx sur {{ $labels.instance }}"
+          description: "Le service {{ $labels.instance }} retourne un code {{ $value }} (erreur serveur) depuis plus d'1 minute."
