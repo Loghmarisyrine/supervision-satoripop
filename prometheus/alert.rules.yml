@@ -1,0 +1,29 @@
+groups:
+  - name: alertes-generales
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} injoignable"
+          description: "L'instance {{ $labels.instance }} (job {{ $labels.job }}) est down depuis plus d'1 minute."
+
+      - alert: ServiceHTTPDown
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service HTTP {{ $labels.instance }} indisponible"
+          description: "La sonde blackbox sur {{ $labels.instance }} échoue depuis plus d'1 minute."
+
+      - alert: CPUUsageEleve
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU élevé sur {{ $labels.instance }}"
+          description: "Utilisation CPU > 80% depuis plus de 2 minutes sur {{ $labels.instance }}."
