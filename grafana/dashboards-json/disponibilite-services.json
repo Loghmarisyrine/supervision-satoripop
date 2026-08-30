@@ -42,7 +42,7 @@
                     "hidden": false,
                     "query": {
                       "datasource": {
-                        "name": "bfvsjeyyosphca"
+                        "name": "P1809F7CD0C75ACF3"
                       },
                       "group": "prometheus",
                       "kind": "DataQuery",
@@ -65,7 +65,7 @@
           "description": "",
           "id": 1,
           "links": [],
-          "title": "New panel",
+          "title": "Disponibilité des services",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
