@@ -16,9 +16,14 @@ services:
     restart: unless-stopped
     ports:
       - "3000:3000"
+    environment:
+      - GF_SERVER_PROTOCOL=https
+      - GF_SERVER_CERT_FILE=/etc/grafana/certs/grafana.crt
+      - GF_SERVER_CERT_KEY=/etc/grafana/certs/grafana.key
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning
       - ./grafana/dashboards-json:/var/lib/grafana/dashboards
+      - ./grafana/certs:/etc/grafana/certs
   loki:
     image: grafana/loki:2.9.0
     container_name: loki
