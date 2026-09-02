@@ -25,6 +25,7 @@ scrape_configs:
       - targets:
         - http://192.168.56.10:9090
         
+        
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
